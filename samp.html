@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentence-Level Sign Language Recognition</title>
+  <style>
+    body {
+      background-color: #f0f8ff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+    }
+    h1 {
+      color: #333;
+      font-size: 2em;
+    }
+    #input-text {
+      padding: 10px;
+      font-size: 16px;
+      width: 300px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-left: 10px;
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    #image-container {
+      margin-top: 30px;
+      height: 300px;
+    }
+    img {
+      max-width: 250px;
+      max-height: 250px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Sentence-Level Sign Language Translator</h1>
+  <input type="text" id="input-text" placeholder="Enter a sentence" />
+  <button onclick="matchSentence()">Translate</button>
+
+  <div id="image-container"></div>
+
+  <script>
+    const sentenceLibrary = {
+      "hello": "signs/hello.gif",
+      "how are you": "signs/how_are_you.gif",
+      "thank you": "signs/thank_you.gif",
+      "i love you": "signs/i_love_you.gif",
+      "good morning": "signs/good_morning.gif"
+    };
+
+    const wordLibrary = {
+      "i": "signs/I.gif",
+      "love": "signs/love.gif",
+      "you": "signs/you.gif",
+      "school": "signs/school.gif",
+      "food": "signs/food.gif",
+      "please": "signs/please.gif"
+    };
+
+    async function matchSentence() {
+      const inputText = document.getElementById("input-text").value.trim().toLowerCase();
+      const imageContainer = document.getElementById("image-container");
+      imageContainer.innerHTML = "";
+
+      const matchedSentence = sentenceLibrary[inputText];
+      if (matchedSentence) {
+        const img = document.createElement("img");
+        img.src = matchedSentence;
+        img.alt = inputText;
+        imageContainer.appendChild(img);
+        return;
+      }
+
+      const words = inputText.split(" ");
+      for (let word of words) {
+        const wordSign = wordLibrary[word];
+        if (wordSign) {
+          const img = document.createElement("img");
+          img.src = wordSign;
+          img.alt = word;
+          imageContainer.appendChild(img);
+          await new Promise(resolve => setTimeout(resolve, 1000));
+          imageContainer.innerHTML = "";
+        } else {
+          for (let letter of word) {
+            const img = document.createElement("img");
+            img.src = `signs/${letter.toUpperCase()}.jpg`;
+            img.alt = letter;
+            imageContainer.appendChild(img);
+            await new Promise(resolve => setTimeout(resolve, 800));
+            imageContainer.innerHTML = "";
+          }
+        }
+      }
+    }
+  </script>
+</body>
+</html>
